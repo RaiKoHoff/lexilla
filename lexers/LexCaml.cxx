@@ -107,8 +107,12 @@ static void ColouriseCamlDoc(
 						baseC = "x";
 					}
 					// ... change to specified base AS REQUIRED
-					if (strchr(baseC, sc.chNext))
-						chBase = baseT[MakeLowerCase(sc.chNext) - 'a'], sc.Forward();
+					if (strchr(baseC, sc.chNext)) {
+						const size_t index = MakeLowerCase(sc.chNext) - 'a';
+						if (index < std::size(baseT)) {
+							chBase = baseT[index], sc.Forward();
+						}
+					}
 				}
 			} else if (!isSML && sc.Match('\''))	// (Caml char literal?)
 				state2 = SCE_CAML_CHAR, chLit = 0;
@@ -243,6 +247,7 @@ static void ColouriseCamlDoc(
 			}/* else
 				// fall through for SML char literal (handle like string) */
 			// Falls through.
+			[[fallthrough]];
 
 		case SCE_CAML_STRING:
 			// [try to] interpret as [additional] [SML char/] string literal char

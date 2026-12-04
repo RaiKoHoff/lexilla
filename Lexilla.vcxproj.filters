@@ -98,9 +98,6 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="src\Lexilla.cxx">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="lexers\LexAPDL.cxx">
       <Filter>lexers</Filter>
     </ClCompile>
@@ -286,6 +283,15 @@
     </ClCompile>
     <ClCompile Include="lexers\LexDart.cxx">
       <Filter>lexers</Filter>
+    </ClCompile>
+    <ClCompile Include="lexers\LexAbaqus.cxx">
+      <Filter>lexers</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Lexilla.cxx">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="lexlib\OptionSet.cxx">
+      <Filter>lexlib</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
